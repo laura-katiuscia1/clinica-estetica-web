@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Política de Segurança de Conteúdo (CSP) básica para proteção contra XSS -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
+  <!--<title>Pré-Avaliação Estética Segura</title>-->
+  <title>Estética Avançada | Limpeza de Pele e Estética em Guarulhos</title>
+<meta name="description" content="Avaliação estética segura e protocolos de limpeza de pele, drenagem linfática e microagulhamento em Guarulhos.">
+
+  <style>
+    :root {
+      --primary: #2c6e63;
+      --primary-hover: #21544b;
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --alert-bg: #fef2f2;
+      --alert-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+
+    .container { background: var(--card); width: 100%; max-width: 520px; border-radius: 12px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+    .badge-security { display: inline-block; background: #e6f4f1; color: var(--primary); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
+    h1 { font-size: 20px; margin: 0 0 8px; }
+    p.subtitle { font-size: 14px; color: var(--muted); margin: 0 0 20px; }
+
+    /* Barra de Progresso */
+    .progress-bar { width: 100%; height: 6px; background: #e5e7eb; border-radius: 4px; margin-bottom: 24px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 25%; background: var(--primary); transition: width 0.3s ease; }
+
+    /* Etapas */
+    .step { display: none; animation: fadeIn 0.25s ease; }
+    .step.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .option-card { display: block; border: 1.5px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s; }
+    .option-card:hover { border-color: var(--primary); background: #f9fcfb; }
+    .option-card input { margin-right: 10px; accent-color: var(--primary); }
+
+    label.field-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    input[type="text"] { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 15px; margin-bottom: 16px; }
+    input[type="text"]:focus { outline: none; border-color: var(--primary); }
+
+    .lgpd-box { background: #f9fafb; border: 1px solid var(--border); padding: 12px; border-radius: 8px; font-size: 13px; color: var(--muted); margin-bottom: 18px; display: flex; gap: 10px; align-items: flex-start; }
+    .lgpd-box input { margin-top: 3px; accent-color: var(--primary); }
+
+    .btn-group { display: flex; gap: 10px; margin-top: 20px; }
+    button { flex: 1; padding: 12px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #e5e7eb; color: var(--text); }
+    .btn-secondary:hover { background: #d1d5db; }
+
+    /* Resultado */
+    .result-box { background: #f0fdf9; border: 1.5px solid #99f6e4; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .result-title { font-size: 17px; font-weight: 700; color: var(--primary); margin: 0 0 6px; }
+    .alert-box { background: var(--alert-bg); border: 1px solid #fecaca; color: var(--alert-text); padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; display: none; }
+    .protocol-code { font-family: monospace; background: #e5e7eb; padding: 3px 8px; border-radius: 4px; font-size: 13px; }
+    .privacy-note { font-size: 12px; color: var(--muted); margin-top: 12px; text-align: center; }
+    .option-card:has(input:checked) {
+  border-color: var(--primary);
+  background-color: #e6f4f1;
+  font-weight: 500;
+}
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <span class="badge-security">🔒 Triagem Privativa & Protegida (LGPD)</span>
+  <h1>Pré-Avaliação Estética</h1>
+  <p class="subtitle">Responda 3 passos rápidos para identificarmos o protocolo mais seguro para você.</p>
+
+  <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+  <!-- ETAPA 1: Objetivo Principal -->
+  <div class="step active" id="step-1">
+    <label class="field-label">1. Qual é o seu objetivo principal hoje?</label>
+    <label class="option-card">
+      <input type="radio" name="objetivo" value="limpeza"> Cravos, oleosidade, poros dilatados ou acne leve
+    </label>
+    <label class="option-card">
+      <input type="radio" name="objetivo" value="drenagem"> Inchaço corporal, retenção de líquidos ou pós-operatório
+    </label>
+    <label class="option-card">
+      <input type="radio" name="objetivo" value="microagulhamento"> Cicatrizes de acne, manchas, linhas finas ou flacidez
+    </label>
+    <div class="btn-group">
+      <button type="button" class="btn-primary" onclick="nextStep(1)">Continuar</button>
+    </div>
+  </div>
+
+  <!-- ETAPA 2: Contraindicações (Filtro Clínico) -->
+  <div class="step" id="step-2">
+    <label class="field-label">2. Por segurança, marque se alguma opção se aplica a você:</label>
+    <label class="option-card">
+      <input type="checkbox" name="trava" value="acne_inflamada"> Tenho acne ativa inflamada no rosto no momento
+    </label>
+    <label class="option-card">
+      <input type="checkbox" name="trava" value="gestante_queloide"> Sou gestante/lactante ou tenho tendência a queloides
+    </label>
+    <label class="option-card">
+      <input type="checkbox" name="trava" value="saude_geral"> Tenho infecção ativa, febre ou histórico recente de trombose
+    </label>
+    <label class="option-card">
+      <input type="checkbox" name="trava" value="nenhuma" id="check-nenhuma" onchange="toggleNenhuma(this)"> Nenhuma das opções acima
+    </label>
+    <div class="btn-group">
+      <button type="button" class="btn-secondary" onclick="prevStep(2)">Voltar</button>
+      <button type="button" class="btn-primary" onclick="nextStep(2)">Continuar</button>
+    </div>
+  </div>
+
+  <!-- ETAPA 3: Identificação Mínima + LGPD -->
+  <div class="step" id="step-3">
+    <label class="field-label" for="nome">3. Como gostaria de ser chamada(o)?</label>
+    <input type="text" id="nome" maxlength="50" placeholder="Seu primeiro nome">
+
+    <div class="lgpd-box">
+      <input type="checkbox" id="lgpd-consent">
+      <label for="lgpd-consent">
+        Concordo com o uso destas informações apenas para minha pré-avaliação estética, conforme a LGPD. Seus dados clínicos não serão compartilhados na URL de agendamento.
+      </label>
+    </div>
+
+    <div class="btn-group">
+      <button type="button" class="btn-secondary" onclick="prevStep(3)">Voltar</button>
+      <button type="button" class="btn-primary" onclick="processarTriagem()">Ver Recomendação</button>
+    </div>
+  </div>
+
+  <!-- ETAPA 4: Resultado Seguro -->
+  <div class="step" id="step-4">
+    <div class="alert-box" id="alerta-clinico"></div>
+
+    <div class="result-box">
+      <p style="font-size: 13px; margin: 0 0 4px;">Olá, <strong id="res-nome"></strong>! Protocolo sugerido:</p>
+      <div class="result-title" id="res-protocolo"></div>
+      <p style="font-size: 14px; margin: 8px 0 0;" id="res-descricao"></p>
+    </div>
+
+    <p style="font-size: 13px;">Código anônimo da triagem: <span class="protocol-code" id="res-codigo"></span></p>
+
+    <div class="btn-group">
+      <button type="button" class="btn-secondary" onclick="location.reload()">Refazer</button>
+      <button type="button" class="btn-primary" id="btn-whatsapp">Agendar no WhatsApp</button>
+    </div>
+
+    <p class="privacy-note">📍 Atendimento privativo sob agendamento. O endereço completo é liberado após a confirmação de horário.</p>
+  </div>
+</div>
+
+<script>
+  // Substitua pelo número real da sua amiga (55 + DDD + Número)
+  const WHATSAPP_PROFISSIONAL = "5511954567715"; 
+  const urlWhatsApp = `https://wa.me{WHATSAPP_PROFISSIONAL}?text=${encodeURIComponent(mensagem)}`;
+
+
+
+
+  function updateProgress(step) {
+    document.getElementById("progress").style.width = (step * 25) + "%";
+  }
+
+  function nextStep(current) {
+    if (current === 1) {
+      const obj = document.querySelector('input[name="objetivo"]:checked');
+      if (!obj) { alert("Por favor, selecione um objetivo principal."); return; }
+    }
+    if (current === 2) {
+      const travas = document.querySelectorAll('input[name="trava"]:checked');
+      if (travas.length === 0) { alert("Por favor, marque ao menos uma opção na etapa de segurança."); return; }
+    }
+    document.getElementById(`step-${current}`).classList.remove("active");
+    document.getElementById(`step-${current + 1}`).classList.add("active");
+    updateProgress(current + 1);
+  }
+
+  function prevStep(current) {
+    document.getElementById(`step-${current}`).classList.remove("active");
+    document.getElementById(`step-${current - 1}`).classList.add("active");
+    updateProgress(current - 1);
+  }
+
+  function toggleNenhuma(checkbox) {
+    if (checkbox.checked) {
+      document.querySelectorAll('input[name="trava"]').forEach(el => {
+        if (el.id !== "check-nenhuma") el.checked = false;
+      });
+    }
+  }
+
+  // Desmarca "Nenhuma" se o usuário marcar alguma condição clínica
+  document.querySelectorAll('input[name="trava"]').forEach(el => {
+    if (el.id !== "check-nenhuma") {
+      el.addEventListener("change", () => {
+        if (el.checked) document.getElementById("check-nenhuma").checked = false;
+      });
+    }
+  });
+
+  // Gera código aleatório seguro usando Web Crypto API
+  function gerarCodigoProtocolo() {
+    const array = new Uint32Array(1);
+    window.crypto.getRandomValues(array);
+    return "#TR-" + (array[0] % 9000 + 1000);
+  }
+
+  function processarTriagem() {
+    const nomeInput = document.getElementById("nome").value.trim();
+    const consentimento = document.getElementById("lgpd-consent").checked;
+
+    if (!nomeInput) {
+      alert("Por favor, informe como gostaria de ser chamada(o).");
+      return;
+    }
+    if (!consentimento) {
+      alert("Por favor, aceite o termo de privacidade (LGPD) para ver sua recomendação.");
+      return;
+    }
+
+    // 1. Verifica o objetivo selecionado na Etapa 1
+    const objetivoEl = document.querySelector('input[name="objetivo"]:checked');
+    const objetivoValor = objetivoEl ? objetivoEl.value : "";
+
+    let tituloProtocolo = "Protocolo Personalizado";
+    let descProtocolo = "Avaliação estética individualizada para definição do plano ideal para a sua pele.";
+
+    if (objetivoValor.includes("cravo") || objetivoValor.includes("acne") || objetivoValor === "1") {
+      tituloProtocolo = "Limpeza de Pele Profunda & Controle de Oleosidade";
+      descProtocolo = "Protocolo focado em higienização profunda, desobstrução de poros e equilíbrio da barreira cutânea.";
+    } else if (objetivoValor.includes("inchaco") || objetivoValor.includes("drenagem") || objetivoValor === "2") {
+      tituloProtocolo = "Drenagem Linfática & Detox Corporal";
+      descProtocolo = "Manobras suaves para redução de retenção de líquidos, melhora da circulação e alívio de inchaços.";
+    } else if (objetivoValor.includes("mancha") || objetivoValor.includes("flacidez") || objetivoValor === "3") {
+      tituloProtocolo = "Revitalização Facial & Estímulo de Colágeno";
+      descProtocolo = "Tratamento direcionado à uniformização do tom, melhora da textura e firmeza da pele.";
+    }
+
+    // 2. Verifica condições clínicas na Etapa 2
+    const travasMarcadas = Array.from(document.querySelectorAll('input[name="trava"]:checked'));
+    const temRestricao = travasMarcadas.some(el => el.id !== "check-nenhuma");
+    const alertaBox = document.getElementById("alerta-clinico");
+
+    if (temRestricao) {
+      alertaBox.style.display = "block";
+      alertaBox.innerHTML = "⚠️ <strong>Atenção Clínica:</strong> Como você sinalizou uma condição específica de saúde, realizaremos uma breve avaliação presencial de segurança antes de iniciar qualquer procedimento.";
+    } else {
+      alertaBox.style.display = "none";
+    }
+
+    // 3. Preenche os dados na Etapa 4
+    const codigo = gerarCodigoProtocolo();
+    document.getElementById("res-nome").textContent = nomeInput;
+    document.getElementById("res-protocolo").textContent = tituloProtocolo;
+    document.getElementById("res-descricao").textContent = descProtocolo;
+    document.getElementById("res-codigo").textContent = codigo;
+
+    // 4. Configura o botão do WhatsApp sem expor dados clínicos na URL (LGPD)
+    document.getElementById("btn-whatsapp").onclick = function () {
+      const mensagem = `Olá! Finalizei minha pré-avaliação estética.\n*Nome:* ${nomeInput}\n*Protocolo:* ${tituloProtocolo}\n*Código de Triagem:* ${codigo}\nGostaria de verificar horários disponíveis para agendamento.`;
+      const urlWhatsApp = `https://wa.me/${WHATSAPP_PROFISSIONAL}?text=${encodeURIComponent(mensagem)}`;
+      window.open(urlWhatsApp, "_blank");
+    };
+
+    // 5. Avança para a Etapa 4 e atualiza a barra para 100%
+    document.getElementById("step-3").classList.remove("active");
+    document.getElementById("step-4").classList.add("active");
+    updateProgress(4);
+  }
+</script>
+</body>
+</html>
